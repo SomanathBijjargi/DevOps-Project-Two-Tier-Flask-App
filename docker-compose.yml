@@ -1,3 +1,4 @@
+
 version: "3.8"
 
 services:
@@ -8,7 +9,7 @@ services:
       MYSQL_DATABASE: "devops"
       MYSQL_ROOT_PASSWORD: "root"
     ports:
-      - 3306:3306
+      - "3306:3306"
     volumes:
       - mysql-data:/var/lib/mysql
     networks:
@@ -20,25 +21,25 @@ services:
       timeout: 5s
       retries: 5
       start_period: 60s
-  
+
   flask:
     build:
       context: .
     container_name: two-tire-app
     ports:
-      - 5000:5000
+      - "5000:5000"
     environment:
       - MYSQL_HOST=mysql
       - MYSQL_USER=root
       - MYSQL_PASSWORD=root
       - MYSQL_DB=devops
     networks:
-      - two-tier  
+      - two-tier
     depends_on:
       - mysql
     restart: always
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/health || exit 1"]
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -48,8 +49,5 @@ volumes:
   mysql-data:
 
 networks:
-  two-tier
-  
-
-    
-
+  two-tier:
+    driver: bridge
